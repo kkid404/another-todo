@@ -2,11 +2,11 @@ from fastapi import FastAPI
 
 
 import data.user as user_data
-from routes import user
+from routes import auth
 
 app = FastAPI()
 
-app.include_router(user.router)
+app.include_router(auth.router)
 
 
 @app.get("/")
