@@ -1,7 +1,4 @@
-import os
-import psycopg
-
-conn = psycopg.connect(os.environ["DATABASE_URL"])
+from data.data import conn
 
 def create(name, updated_at_client, updated_at_server, state, user_type, email, password_hash, lang, time_zone):
     conn.execute("INSERT INTO users" + 
