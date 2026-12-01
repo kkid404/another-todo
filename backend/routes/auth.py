@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from fastapi import HTTPException, APIRouter
+from fastapi import HTTPException, APIRouter, status
 
 from argon2 import PasswordHasher
 
@@ -9,7 +9,7 @@ import data.user as user_data
 
 router = APIRouter()
 
-@router.post("/auth/register")
+@router.post("/auth/register", status_code=status.HTTP_201_CREATED)
 async def register(user: User):
     user.email = user.email.lower()
     user_type = "user"
