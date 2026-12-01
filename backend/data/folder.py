@@ -1,15 +1,19 @@
-from data.data import conn
+from data.data import pgpool
 
-def create(name, updated_at_client, updated_at_server, archived_at, color, owner_id):
-    conn.execute("INSERT INTO folders " +
-                 "(name, updated_at_client, updated_at_server, " +
-                 "archived_at, color, owner_id)" + 
-                 "VALUES (%s, %s, %s, %s, %s, %s)",
-                 (name, updated_at_client, updated_at_server, archived_at, color, owner_id))
-    conn.commit()
+async def create(name, updated_at_client, updated_at_server, archived_at, color, owner_id):
+    async with pgpool.connection() as conn:
+        await conn.execute("INSERT INTO folders " +
+                    "(name, updated_at_client, updated_at_server, " +
+                    "archived_at, color, owner_id)" + 
+                    "VALUES (%s, %s, %s, %s, %s, %s)",
+                    (name, updated_at_client, updated_at_server, archived_at, color, owner_id))
 
-def get_all():
-   return conn.execute("SELECT * FROM folders").fetchall()
+async def get_all():
+   async with pgpool.connection() as conn:
+    cur = await conn.execute("SELECT * FROM folders")
+    return await cur.fetchall()
 
-def get_by_id(id):
-    return conn.execute("SELECT * FROM folders WHERE id = %s", (id,)).fetchall()
+async def get_by_id(id):
+    async with pgpool.connection() as conn:
+        cur = await conn.execute("SELECT * FROM folders WHERE id = %s", (id,))
+        return await cur.fetchall()

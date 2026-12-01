@@ -15,17 +15,17 @@ async def register(user: User):
     user_type = "user"
     state = "active"
     
-    if user_data.get_by_email(user.email):
+    if await user_data.get_by_email(user.email):
         raise HTTPException(409, "Email was registered")
 
-    if len(user_data.get_all()) == 0:
+    if len(await user_data.get_all()) == 0:
         user_type = "admin"
 
     ph = PasswordHasher()
 
     user.password = ph.hash(user.password)
     
-    user_data.create(
+    await user_data.create(
         user.name,
         datetime.now(timezone.utc),
         datetime.now(timezone.utc),
