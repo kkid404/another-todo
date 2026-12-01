@@ -9,9 +9,9 @@ async def create(name, updated_at_client, updated_at_server, archived_at, color,
                     (name, updated_at_client, updated_at_server, archived_at, color, owner_id))
 
 async def get_all():
-   async with pgpool.connection() as conn:
-    cur = await conn.execute("SELECT * FROM folders")
-    return await cur.fetchall()
+    async with pgpool.connection() as conn:
+        cur = await conn.execute("SELECT * FROM folders")
+        return await cur.fetchall()
 
 async def get_by_id(id):
     async with pgpool.connection() as conn:
