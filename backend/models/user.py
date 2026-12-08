@@ -6,3 +6,7 @@ class User(BaseModel):
     password: str
     lang: str = "ru"
     time_zone: str | None = None
+
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str
