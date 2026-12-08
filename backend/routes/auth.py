@@ -1,4 +1,8 @@
-from datetime import datetime, timezone
+import os
+
+from datetime import datetime, timezone, timedelta
+
+import jwt
 
 from fastapi import HTTPException, APIRouter, status
 
@@ -62,4 +66,15 @@ async def login(user: UserLogin):
     except VerifyMismatchError:
         raise HTTPException(401, "Email or password was wrong")
 
-    return {"detail" : "ok"}
+    deadline = datetime.now(timezone.utc) + timedelta(minutes=15)
+
+    access_token = jwt.encode(
+        payload = {
+            "sub" : str(user_find["id"]),
+            "exp": deadline
+        },
+        key=os.environ["JWT_SECRET"],
+        algorithm="HS256"
+    )
+
+    return {"access_token": access_token, "token_type": "bearer"}
