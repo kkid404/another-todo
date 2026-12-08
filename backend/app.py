@@ -17,6 +17,6 @@ app.include_router(auth.router)
 
 @app.get("/")
 async def read_root():
-    return len(await user_data.get_all())
+    return await user_data.check_exist()
 
 

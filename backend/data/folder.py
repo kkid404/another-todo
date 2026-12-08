@@ -16,4 +16,4 @@ async def get_all():
 async def get_by_id(id):
     async with pgpool.connection() as conn:
         cur = await conn.execute("SELECT * FROM folders WHERE id = %s", (id,))
-        return await cur.fetchall()
+        return await cur.fetchone()
